@@ -10,7 +10,7 @@ const users = [{ id: 1, name: "Dale", surname: "Cooper" }]
 
 app.get("/", (req, res) => {
     console.log("> Calling / with GET method...")
-    res.send({ msg: "Hello world from jaktestowac.pl!" })
+    res.json({ msg: "Hello from automated CI/CD deployment!" });
 })
 
 app.get("/users", (req, res) => {
