@@ -1,5 +1,5 @@
 
-name: Node.js CI Pipeline
+name: Node.js CI/CD Pipeline
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
 
 jobs:
   build:
+    name: CI - Build and Validate
     runs-on: ubuntu-latest
 
     steps:
@@ -25,3 +26,17 @@ jobs:
 
       - name: Check JavaScript syntax
         run: node --check index.js
+
+  deploy:
+    name: CD - Deploy with PM2
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy latest code
+        run: |
+          cd /home/dev/projects/js-express-example-app
+          git pull --ff-only origin main
+          npm ci
+          pm2 restart myapp --update-env
